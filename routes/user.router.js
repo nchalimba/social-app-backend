@@ -12,6 +12,45 @@ const router = express.Router();
 import lodash from "lodash";
 
 // get current user
+/**
+ * @swagger
+ * /user/current:
+ *   get:
+ *     summary: Get current user
+ *     tags: [User]
+ *     responses:
+ *       200:
+ *         description: A successful response
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 _id:
+ *                   type: string
+ *                   description: The auto-generated id of the user
+ *                 username:
+ *                   type: string
+ *                   description: The username of the user
+ *                 email:
+ *                   type: string
+ *                   description: The email of the user
+ *                 createdAt:
+ *                   type: string
+ *                   description: The date the user was created
+ *                 updatedAt:
+ *                   type: string
+ *                   description: The date the user was last updated
+ *                 __v:
+ *                   type: number
+ *                   description: The number of documents that match the query
+ *       400:
+ *         description: Invalid ID
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Some server error
+ */
 router.get("/current", requireUser, async (req, res) => {
   const userId = res.locals.user;
   const user = await findUser({ _id: userId });
