@@ -3,6 +3,7 @@ dotenv.config();
 import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
+import { setupSwagger } from "./utils/openapi.js";
 import userRoute from "./routes/user.router.js";
 import authRoute from "./routes/auth.router.js";
 import fileRoute from "./routes/file.router.js";
@@ -41,6 +42,7 @@ app.use("/api/conversation", conversationRoute);
 app.use("/api/message", messageRoute);
 app.use("/api/file", fileRoute);
 app.use("/api/comment", commentRoute);
+setupSwagger(app);
 
 const port = process.env.PORT || 3000;
 const server = app.listen(port, async () => {
